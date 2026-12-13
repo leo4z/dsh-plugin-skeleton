@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "Plugin starter",
+    "description": "Enable the plugin and select Read configuration on this page to see the Host message. No API key is needed.",
+    "detail": "docs/DETAIL.en.md"
+  },
+  "ui": {
+    "title": "Host configuration",
+    "idle": "Read the message configured on the Host.",
+    "read": "Read configuration",
+    "loading": "Connecting…",
+    "success": "Connected · {message}",
+    "error": "Could not read the message. Check that the component below is running and retry.",
+    "retry": "Retry",
+    "refresh": "Refresh"
+  }
+}

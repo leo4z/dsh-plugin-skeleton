@@ -1,0 +1,3 @@
+- id: dsh-plugin-skeleton
+  config:
+    message: "来自开发环境的问候"

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "title": "插件示例",
+    "description": "启用插件后，在详情页点击「读取配置」，查看 Host 返回的消息。无需 API Key。",
+    "detail": "docs/DETAIL.zh.md"
+  },
+  "ui": {
+    "title": "Host 配置",
+    "idle": "读取 Host 上配置的消息。",
+    "read": "读取配置",
+    "loading": "正在连接…",
+    "success": "已连接 · {message}",
+    "error": "无法读取消息，请确认下方组件显示「运行中」后重试。",
+    "retry": "重试",
+    "refresh": "刷新"
+  }
+}
