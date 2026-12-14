@@ -1,8 +1,8 @@
 import { Context } from '@deepseek-ai/cordis'
 import * as connection from '@deepseek-ai/dsh-client-connection'
 import { expect, it } from 'vitest'
-import * as host from '../src/host'
-import { path } from '../src/shared/protocol'
+import * as host from '../../src/host'
+import { path } from '../../src/shared/protocol'
 
 it('waits for Connection, validates updates and removes the exact route on disposal', async () => {
   const ctx = new Context()

@@ -75,7 +75,7 @@ Cordis 和 Schemastery 同时列为 peer 与开发依赖。开发目录需要它
 | 现象 | 优先检查 |
 | --- | --- |
 | 插件列表找不到包 | 用目标实例相同的 `DSH_HOME` 运行 `dsh web --dump-config`。检查 profile、包名、`dsh.bundle.patch`、版本和补丁路径 |
-| 组件没有运行 | 检查条目是否启用、Host 的 `inject`、`Config` 和 profile 提供的服务。用 [Host 测试](../tests/host.spec.ts) 复现等待、重载和清理 |
+| 组件没有运行 | 检查条目是否启用、Host 的 `inject`、`Config` 和 profile 提供的服务。用 [Host 测试](../tests/host/index.spec.ts) 复现等待、重载和清理 |
 | 组件运行，面板缺失 | 检查浏览器控制台、`./client`、工厂 id、服务名及插槽 key。检查 [构建验证](../scripts/check-build.mjs) 能否成功执行工厂 |
 | 目录安装成功，发布包失败 | 对比 `pnpm pack` 的文件清单和 `exports`。运行 [smoke](../scripts/dsh.mjs) 验证真实 tarball |
 | 改完文件没有变化 | 先检查 watch 是否写入 `lib/`。默认 [base 补丁](../../deepseek-harness/packages/bundle/base/cordis.patch.yml) 的 Host HMR 根目录为空，开发脚本只在隔离实例中给 [Host HMR](../../deepseek-harness/packages/boot/hmr/src/index.ts) 增加监听。[Client HMR](../../deepseek-harness/packages/client/hmr/src/index.ts) 单独观察 Client 构建文件。修改清单或安装补丁后重启 |
