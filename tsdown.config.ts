@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 import { isBuiltin } from 'node:module'
 import { defineConfig } from 'tsdown'
 import pkg from './package.json' with { type: 'json' }
