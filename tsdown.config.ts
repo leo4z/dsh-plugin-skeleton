@@ -1,6 +1,7 @@
 /// <reference types="node" />
 
 import { isBuiltin } from 'node:module'
+import { relative, sep } from 'node:path'
 import { defineConfig } from 'tsdown'
 import pkg from './package.json' with { type: 'json' }
 
@@ -31,6 +32,7 @@ export default defineConfig([
     inputOptions: { platform: 'browser' },
     target: 'es2024',
     format: 'cjs',
+    css: false, // dsh-client-css embeds styles in the Web factory.
     dts: false,
     clean: false,
     deps: {
@@ -42,6 +44,27 @@ export default defineConfig([
       resolveId(id) {
         if (isBuiltin(id) || (id.startsWith('@deepseek-ai/') && !shared.has(id))) {
           this.error(`Unsupported Web import "${id}". Use import type or a declared client module.`)
+        }
+      },
+    }, {
+      name: 'dsh-client-css',
+      transform(css, id) {
+        if (!id.endsWith('.css')) return
+        // DSH removes styles by package. Use the relative path to distinguish same-named sheets.
+        const tagId = `${name}/${relative(import.meta.dirname, id).split(sep).join('/')}`
+        const selector = `style[data-plugin-css=${JSON.stringify(tagId)}]`
+        return {
+          moduleType: 'js',
+          moduleSideEffects: true,
+          code: `
+            if (typeof document !== 'undefined' && !document.querySelector(${JSON.stringify(selector)})) {
+              const style = document.createElement('style')
+              style.dataset.plugin = ${JSON.stringify(name)}
+              style.dataset.pluginCss = ${JSON.stringify(tagId)}
+              style.textContent = ${JSON.stringify(css)}
+              document.head.append(style)
+            }
+          `,
         }
       },
     }],

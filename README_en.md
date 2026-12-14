@@ -41,7 +41,8 @@ Open the full loopback URL printed by the CLI, including the login parameter. Yo
 | [src/host/index.ts](src/host/index.ts) | Validates a nonempty `message` with Schemastery and registers a read-only GET route with Connection |
 | [src/shared/protocol.ts](src/shared/protocol.ts) | Shares the package name, route, response type and validator |
 | [src/client/index.ts](src/client/index.ts) | Registers translations and the `plugins.bundle.config` slot entry keyed by package name |
-| [src/client/StatusPanel.tsx](src/client/StatusPanel.tsx) | Handles progress, success, retry and cancellation on unmount |
+| [src/client/components/StatusPanel.tsx](src/client/components/StatusPanel.tsx) | Handles progress, success, retry and cancellation on unmount |
+| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | Import with `import './styles/statusPanel.css'`. The build embeds the CSS in `lib/client.js` for automatic injection by the Web factory |
 | [tsdown.config.ts](tsdown.config.ts) | Emits Node ESM and a lazy browser factory for the DSH loader |
 
 ## Install into your own profile

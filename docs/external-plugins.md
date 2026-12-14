@@ -48,7 +48,9 @@
 
 浏览器通过启动图和带版本的组合脚本获取资源。脚本执行时只向 `window.__ModuleLoader__.load` 注册 `{ id, factory }`。首次使用时，[ClientModuleSystem.materialize](../../deepseek-harness/packages/client/modules/src/client/system.ts) 交给工厂一个由浏览器模块表提供的 `require`，缓存返回值。直接把 ESM 或裸 CommonJS 文件交给 `./client` 会漏掉这层注册。
 
-[本项目的 tsdown 配置](../tsdown.config.ts) 保持 Host 为 ESM，将 Client 编译成单文件 CJS 后包入工厂。React 和 JSX runtime 来自 [Web 平台模块表](../../deepseek-harness/packages/client/web/src/platform.ts)。当前模板使用其中一小组模块，其他 DSH 包仅以 `import type` 引入声明。若增加运行时依赖，先核对平台表、动态提供方和 [Harness 的构建预设](../../deepseek-harness/packages/client/tsdown.client.ts)，同步更新检查脚本。额外 CSS、图片和异步分块需要相应的加载与分发支持。
+[本项目的 tsdown 配置](../tsdown.config.ts) 保持 Host 为 ESM，将 Client 编译成单文件 CJS 后包入工厂。React 和 JSX runtime 来自 [Web 平台模块表](../../deepseek-harness/packages/client/web/src/platform.ts)。当前模板使用其中一小组模块，其他 DSH 包仅以 `import type` 引入声明。若增加运行时依赖，先核对平台表、动态提供方和 [Harness 的构建预设](../../deepseek-harness/packages/client/tsdown.client.ts)，同步更新检查脚本。图片和异步分块需要相应的加载与分发支持。
+
+在 [Client 入口](../src/client/index.ts) 用 `import './styles/statusPanel.css'` 引入普通样式表。`dsh-client-css` 将每个 CSS 文件转换为随 `lib/client.js` 分发的注入代码。工厂执行时，代码用包名和相对路径组成的 `data-plugin-css` 去重，并把包名写入 `data-plugin`，供 [DSH 清理插件样式](../../deepseek-harness/packages/client/modules/src/client/entry-lifecycle.ts)。样式表按原文嵌入，构建不会解析 CSS 内的 `@import` 或改写 `url()`。
 
 [插件管理器](../../deepseek-harness/packages/client/ui-plugin-manager/src/client/PluginManagerPage.tsx) 在打开 bundle 时以 `pkg.name` 渲染 [plugins.bundle.config](../../deepseek-harness/packages/client/ui-plugin-manager/src/client/slot-contract.ts)。[SlotRegistry.inject](../../deepseek-harness/packages/client/ui-renderer/src/client/registry.ts) 管理插槽声明出现、消失和重新出现时的订阅。注册回调返回 `register` 的清理函数。面板使用插槽注入的 `t`，沿用原有 React 树和主题。
 

@@ -1,6 +1,6 @@
 import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
 import { useEffect, useRef, useState } from 'react'
-import { isStatus, path, type name, type Status } from '../shared/protocol'
+import { isStatus, path, type name, type Status } from '../../shared/protocol'
 
 type State = { kind: 'idle' | 'loading' | 'error' } | { kind: 'success'; data: Status }
 
@@ -33,18 +33,14 @@ export function StatusPanel({ t }: PropsLocale<typeof name>) {
   const loading = state.kind === 'loading'
   const action = state.kind === 'error' ? 'retry' : state.kind === 'success' ? 'refresh' : 'read'
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
-      <div style={{ flex: '1 1 200px', minWidth: 0, overflowWrap: 'anywhere' }}>
-        <h4 style={{ margin: 0, fontSize: 14, lineHeight: '20px', fontWeight: 500 }}>{t('title')}</h4>
-        <div role="status" style={{ marginTop: 4, fontSize: 13, lineHeight: '20px', color: 'var(--dsw-alias-label-secondary)' }}>
+    <div className="dsh-skeleton-status">
+      <div className="dsh-skeleton-status__content">
+        <h4>{t('title')}</h4>
+        <div role="status">
           {state.kind === 'success' ? t('success', { message: state.data.message }) : t(state.kind)}
         </div>
       </div>
-      <button type="button" disabled={loading} onClick={read} style={{
-        background: 'var(--dsw-alias-bg-base)', color: 'var(--dsw-alias-label-primary)',
-        border: '1px solid var(--dsw-alias-border-l1)', borderRadius: 8, padding: '6px 12px',
-        fontSize: 13, lineHeight: '20px', cursor: loading ? 'wait' : 'pointer', opacity: loading ? 0.6 : 1,
-      }}>
+      <button type="button" disabled={loading} onClick={read}>
         {t(action)}
       </button>
     </div>

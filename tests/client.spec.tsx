@@ -6,7 +6,7 @@ import { expect, it, vi } from 'vitest'
 import en from '../locale/en.json'
 import zh from '../locale/zh.json'
 import * as client from '../src/client'
-import { StatusPanel } from '../src/client/StatusPanel'
+import { StatusPanel } from '../src/client/components/StatusPanel'
 import { name, path } from '../src/shared/protocol'
 
 it('registers a keyed bundle panel and releases both dictionaries on unload', async () => {

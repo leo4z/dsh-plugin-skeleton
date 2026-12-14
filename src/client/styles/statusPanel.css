@@ -1,0 +1,43 @@
+.dsh-skeleton-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.dsh-skeleton-status__content {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dsh-skeleton-status h4 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.dsh-skeleton-status [role="status"] {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dsh-skeleton-status button {
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+  border: 1px solid var(--dsw-alias-border-l1);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  opacity: 1;
+}
+
+.dsh-skeleton-status button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}

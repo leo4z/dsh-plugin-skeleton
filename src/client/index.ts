@@ -5,7 +5,9 @@ import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import en from '../../locale/en.json'
 import zh from '../../locale/zh.json'
 import { name } from '../shared/protocol'
-import { StatusPanel } from './StatusPanel'
+import { StatusPanel } from './components/StatusPanel'
+
+import './styles/statusPanel.css'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {

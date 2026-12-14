@@ -41,7 +41,8 @@ pnpm run web
 | [src/host/index.ts](src/host/index.ts) | 用 Schemastery 校验非空 `message`，向 Connection 注册只读 GET 路径 |
 | [src/shared/protocol.ts](src/shared/protocol.ts) | 定义包名、路径、返回类型和响应校验 |
 | [src/client/index.ts](src/client/index.ts) | 注册语言资源，把配置面板挂到以包名为键的 `plugins.bundle.config` 插槽 |
-| [src/client/StatusPanel.tsx](src/client/StatusPanel.tsx) | 显示加载、成功和重试状态，卸载时取消请求 |
+| [src/client/components/StatusPanel.tsx](src/client/components/StatusPanel.tsx) | 显示加载、成功和重试状态，卸载时取消请求 |
+| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | 用 `import './styles/statusPanel.css'` 引入，构建时打入 `lib/client.js`，由 Web 工厂自动注入 |
 | [tsdown.config.ts](tsdown.config.ts) | 分别构建 Node ESM 与由 Harness 加载的浏览器工厂 |
 
 ## 安装到自己的 profile
