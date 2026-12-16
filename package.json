@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-skeleton",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "A TypeScript starter for a DeepSeek Harness external plugin with a Host endpoint and a Web client.",
   "type": "module",
