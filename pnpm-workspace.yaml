@@ -1,2 +1,6 @@
 packages:
   - .
+
+# Allow immediate installation of DeepSeek packages to track new DSH releases.
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
