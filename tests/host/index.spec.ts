@@ -10,10 +10,7 @@ it('waits for Connection, validates updates and removes the exact route on dispo
     const instance = await ctx.plugin(host, {})
     expect(instance.effectiveConfig).toBeUndefined()
 
-    // Exercise the real Connection registry without persistent credentials or a socket.
-    ctx.provide('credentials', {
-      modifyRecord: (_key: string, change: (current: undefined) => Promise<unknown>) => change(undefined),
-    })
+    // Use Connection's in-process owner peer without a network transport.
     await ctx.plugin(connection, {})
     await instance.await()
     const api = ctx.connection.createSharedFetchHandler('/api')

@@ -38,22 +38,23 @@ runInNewContext(read(file), {
 assert.equal(registrations.length, 1)
 const [entry] = registrations
 assert.equal(entry.id, name)
-assert.equal(document.head.querySelector('style'), null, 'Styles must wait for the factory')
-const materialize = () => entry.factory(id => {
+const client = entry.factory(id => {
   assert.ok(['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'].includes(id),
     `Missing test provider for ${id}`)
   return require(id)
 })
-const client = materialize()
 assert.equal(client.name, name)
 assert.equal(typeof client.apply, 'function')
-const styles = () => Array.from(document.head.querySelectorAll('style[data-plugin-css]'))
-const sheets = styles()
-assert.ok(sheets.length, 'Missing bundled client styles')
-for (const style of sheets) {
-  assert.equal(style.dataset.plugin, name)
-  assert.ok(style.sheet.cssRules.length, 'Expected CSS rules in the injected sheet')
+const { stylesheets } = entry.meta()
+assert.ok(Object.keys(stylesheets).length, 'Missing bundled client styles')
+for (const [path, sheet] of Object.entries(stylesheets)) {
+  const css = sheet.text()
+  assert.equal(css, read(path), `Stale stylesheet: ${path}`)
+  const style = document.createElement('style')
+  style.textContent = css
+  document.head.append(style)
+  assert.ok(style.sheet.cssRules.length, `Expected CSS rules in ${path}`)
+  style.remove()
 }
-materialize()
-assert.equal(styles().length, sheets.length, 'Repeated factory calls must not duplicate styles')
+assert.equal(document.head.querySelector('style'), null, 'Only the DSH renderer should install styles')
 console.log(`Verified ${name} Host, Web factory and display resources.`)

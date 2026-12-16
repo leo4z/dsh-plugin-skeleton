@@ -6,7 +6,7 @@
 
 ## 快速开始
 
-使用 Node.js 24.9+ 和 pnpm 10.34.3。开发和测试基于 DSH `0.2.2-rc.5`。在本项目根目录运行以下命令。
+本模板只支持 DSH `0.3.0-rc.2`。使用与该版本 CLI 一致的 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。在本项目根目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -14,7 +14,7 @@ pnpm run check
 pnpm run web
 ```
 
-打开终端输出的完整本机 URL，保留登录参数。首次启动可以关闭登录提示。开发实例只监听 `127.0.0.1`，端口由系统分配，配置和会话保留在本项目的 `.tmp/dsh-web/`。按 Ctrl+C 停止。启动脚本不会改动日常使用的 DSH profile，也不会停止其他 Web 实例。
+打开终端输出的完整本机 URL，保留登录参数。首次启动时，在「预览版说明」中点击「继续」，如出现登录提示可关闭。开发实例只监听 `127.0.0.1`，端口由系统分配，配置和会话保留在本项目的 `.tmp/dsh-web/`。按 Ctrl+C 停止。启动脚本不会改动日常使用的 DSH profile，也不会停止其他 Web 实例。
 
 `check` 不需要 Harness 仓库。运行 `web` 和 `smoke` 需要可用的 DSH CLI。脚本依次选择环境变量 `DSH_CLI` 指定的 **JS 入口文件**、同级目录已构建的 `../deepseek-harness/apps/cli/lib/bin.js`、PATH 上的 `dsh`。如果指定了无效的 `DSH_CLI`，脚本会直接报错。
 
@@ -42,7 +42,7 @@ pnpm run web
 | [src/shared/protocol.ts](src/shared/protocol.ts) | 定义包名、路径、返回类型和响应校验 |
 | [src/client/index.ts](src/client/index.ts) | 注册语言资源，把配置面板挂到以包名为键的 `plugins.bundle.config` 插槽 |
 | [src/client/components/StatusPanel.tsx](src/client/components/StatusPanel.tsx) | 显示加载、成功和重试状态，卸载时取消请求 |
-| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | 用 `import './styles/statusPanel.css'` 引入，构建时打入 `lib/client.js`，由 Web 工厂自动注入 |
+| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | 用 `import './styles/statusPanel.css'` 引入，构建时写入 `lib/client.js` 的 `meta().stylesheets`，由 DSH 渲染器加载和清理 |
 | [tsdown.config.ts](tsdown.config.ts) | 分别构建 Node ESM 与由 Harness 加载的浏览器工厂 |
 
 ## 安装到自己的 profile

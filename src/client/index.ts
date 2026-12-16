@@ -9,7 +9,7 @@ import { StatusPanel } from './components/StatusPanel'
 
 import './styles/statusPanel.css'
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     [name]: keyof typeof en.ui
   }

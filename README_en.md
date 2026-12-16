@@ -6,7 +6,7 @@ A standalone TypeScript plugin for DeepSeek Harness. In the Web app, open **Plug
 
 ## Quick start
 
-Use Node.js 24.9+ and pnpm 10.34.3. The tested Harness release is `0.2.2-rc.5`. Run these commands from this package directory.
+This template targets DSH `0.3.0-rc.2` only. Use Node.js `^24.22.3 || >=26.13.1` as required by the CLI, and pnpm `11.28.5`. Run these commands from this package directory.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -14,7 +14,7 @@ pnpm run check
 pnpm run web
 ```
 
-Open the full loopback URL printed by the CLI, including the login parameter. You can dismiss the first-run sign-in prompt. The development server binds to a free port on `127.0.0.1` and keeps its own settings and sessions in `.tmp/dsh-web/`. Ctrl+C stops it. The script leaves your regular DSH profile and other servers alone.
+Open the full loopback URL printed by the CLI, including the login parameter. On first launch, continue past the preview notice. You can dismiss the sign-in prompt if it appears. The development server binds to a free port on `127.0.0.1` and keeps its own settings and sessions in `.tmp/dsh-web/`. Ctrl+C stops it. The script leaves your regular DSH profile and other servers alone.
 
 `check` runs independently of a Harness checkout. For `web` and `smoke`, set `DSH_CLI` to the CLI's **JavaScript entry file**, use the built sibling checkout at `../deepseek-harness/apps/cli/lib/bin.js`, or put `dsh` on PATH. The scripts try those locations in that order. An explicit invalid path fails immediately.
 
@@ -42,7 +42,7 @@ Open the full loopback URL printed by the CLI, including the login parameter. Yo
 | [src/shared/protocol.ts](src/shared/protocol.ts) | Shares the package name, route, response type and validator |
 | [src/client/index.ts](src/client/index.ts) | Registers translations and the `plugins.bundle.config` slot entry keyed by package name |
 | [src/client/components/StatusPanel.tsx](src/client/components/StatusPanel.tsx) | Handles progress, success, retry and cancellation on unmount |
-| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | Import with `import './styles/statusPanel.css'`. The build embeds the CSS in `lib/client.js` for automatic injection by the Web factory |
+| [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | Import with `import './styles/statusPanel.css'`. The build embeds CSS in `meta().stylesheets` in `lib/client.js`. The DSH renderer installs and removes the styles |
 | [tsdown.config.ts](tsdown.config.ts) | Emits Node ESM and a lazy browser factory for the DSH loader |
 
 ## Install into your own profile

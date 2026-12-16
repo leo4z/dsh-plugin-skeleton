@@ -1,4 +1,4 @@
-import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots'
+import type { PropsLocale } from '@deepseek-ai/dsh-client-ui-slots/client'
 import { useEffect, useRef, useState } from 'react'
 import { isStatus, path, type name, type Status } from '../../shared/protocol'
 
