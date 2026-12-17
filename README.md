@@ -1,6 +1,6 @@
 # dsh-plugin-skeleton
 
-中文 · [English](README_en.md) · [外部插件加载机制与源码索引](docs/external-plugins.md)
+中文 · [English](README_en.md)
 
 一个可以独立构建、安装和调试的 DeepSeek Harness 外部插件。打开 Web 的**插件 → 已安装插件 → 插件示例**，点击**读取配置**。收到「已连接 · Hello from DSH!」说明浏览器已通过 DSH 请求到 Host 注册的接口。示例不读取会话，不调用模型，无需 API Key。
 
@@ -33,7 +33,8 @@ pnpm run web
 
 1. 在运行 `pnpm run web` 的同时，另开终端运行 `pnpm run watch`。修改 [Host 默认消息](src/host/index.ts) 后点击面板的「刷新」。修改 [中文词典](locale/zh.json) 的 `ui` 后观察面板重新挂载。开发脚本为 Host 添加了只监听 `lib/` 的临时 HMR 配置。
 2. 要在不改源码的情况下验证配置，停止开发实例，执行 `pnpm run web --patch docs/example.patch.yml`。点击「读取配置」应看到「来自开发环境的问候」。[示例补丁](docs/example.patch.yml) 根据条目 `id` 覆盖整个 `config`。配置值会发送到浏览器，请勿放入凭据。
-3. 换成自己的包名时，同步修改 [package.json](package.json) 的 `name`、[共享标识](src/shared/protocol.ts) 和 [安装补丁](cordis.patch.yml) 的 `name`。为条目选一个唯一、稳定的 `id`，同步修改示例补丁的目标。带作用域的 YAML 包名要加引号，如 `'@team/dsh-demo'`。更新描述、图标、中英文词典和详情文档，再运行 `check` 与 `smoke`。如已用旧包名启动过，可在开发实例的插件页卸载旧包。
+3. 换成自己的包名时，同步修改 [package.json](package.json)、[共享标识](src/shared/protocol.ts) 和[安装补丁](cordis.patch.yml) 中的 `name`。带作用域的 YAML 包名要加引号，如 `'@team/dsh-demo'`。条目 `id` 用于定位配置覆盖，可以与包名不同。选一个唯一、稳定的值，并在示例补丁中使用同一 `id`。
+4. 更新描述、图标、中英文词典和详情文档，再运行 `check` 与 `smoke`。如已用旧包名启动过，可在开发实例的插件页卸载旧包。
 
 ## 代码入口
 
@@ -47,6 +48,17 @@ pnpm run web
 | [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | 用 `import './styles/statusPanel.css'` 引入，构建时写入 `lib/client.js` 的 `meta().stylesheets`，由 DSH 渲染器加载和清理 |
 | [tsdown.config.ts](tsdown.config.ts) | 分别构建 Node ESM 与由 Harness 加载的浏览器工厂 |
 
+添加依赖时，`package.json` 的 `dsh.client.inject` 填浏览器需要加载的**包名**（如 `@deepseek-ai/dsh-client-locale`）。入口导出的 `inject` 填启动前要等待的**服务名**。本例中 Host 等待 `connection`，Client 等待 `slots` 和 `locale`。
+
+本例的 GET 路由由 Connection 在插件停用时自动注销。新增定时器或订阅时，用 `ctx.effect` 注册清理函数，避免重载后重复执行。
+
+## 裁剪模板
+
+- **只做 Host** 时，保留安装补丁、Host 和插件展示资源。移除 `dsh.client`、`exports["./client"]`、`files` 中的 `lib/client.js`、Client 源码和构建配置，按目标 profile 调整 Host 的 `inject`。
+- **只做 Web UI** 时，保留安装补丁和可加载的 Host 入口。Host 可只导出 `name` 和空的 `apply()`，移除 `connection` 依赖、示例路由及面板中对应的请求。
+
+裁剪后，同步调整测试、[构建检查](scripts/check-build.mjs)和[冒烟测试](scripts/dsh.mjs)，再运行 `pnpm run check` 和 `pnpm run smoke`。
+
 ## 安装到自己的 profile
 
 以下操作会持久修改指定的 Web profile。先运行 `pnpm run build`，再通过**插件 → 添加插件**选择本项目的绝对目录，或在本目录使用 CLI。没有全局 `dsh` 时，可以将命令中的 `dsh` 换成 `node ../deepseek-harness/apps/cli/lib/bin.js`。
@@ -59,4 +71,14 @@ dsh web --no-open
 
 本地目录会被链接，移动目录会使链接失效。也可以用 `pnpm pack` 生成的 `.tgz` 绝对路径代替 `.`。卸载使用 `dsh plugin --profile web remove dsh-plugin-skeleton`。替换已安装的版本或更改清单、导出、安装补丁后，重启对应实例再验证。
 
-模板默认设置 `private: true`。准备发布时请先确定包名、版本、许可证和兼容范围，检查压缩包内容，再自行决定是否移除发布保护。当前只验证了 Web profile 和上述本地 DSH 版本。详见[开发笔记与排错](docs/external-plugins.md)。
+模板默认设置 `private: true`。准备发布时请先确定包名、版本、许可证和兼容范围，检查压缩包内容，再自行决定是否移除发布保护。当前只验证了 Web profile 和上述本地 DSH 版本。
+
+## 常见问题
+
+| 现象 | 优先检查 |
+| --- | --- |
+| 插件列表里找不到包 | 用目标实例的 `DSH_HOME` 运行 `dsh web --dump-config`，查找条目 `id`。开发实例使用 `.tmp/dsh-web/` |
+| Host 未启动 | 检查条目是否启用、`config` 是否通过校验，以及 profile 是否提供 `inject` 声明的服务 |
+| Host 已启动，面板未显示 | 查看浏览器控制台，检查 `./client` 导出。浏览器工厂的 `id` 和 `plugins.bundle.config` 的插槽 `key` 都应与包名一致 |
+| 改动未生效 | 确认 `pnpm run watch` 已更新 `lib/`。修改清单或安装补丁后需重启实例 |
+| 目录安装正常，打包后失败 | 对照 `exports` 检查 `pnpm pack` 的文件清单，再用 `pnpm run smoke` 验证安装包 |

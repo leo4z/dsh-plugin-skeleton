@@ -1,6 +1,6 @@
 # dsh-plugin-skeleton
 
-[中文](README.md) · English · [Source walkthrough in Chinese](docs/external-plugins.md)
+[中文](README.md) · English
 
 A standalone TypeScript plugin for DeepSeek Harness. In the Web app, open **Plugins → Installed plugins → Plugin starter** and select **Read configuration**. The result **Connected · Hello from DSH!** confirms that the panel reached the plugin Host through DSH. No API key, model request or session content is involved.
 
@@ -33,7 +33,8 @@ Open the full loopback URL printed by the CLI, including the login parameter. On
 
 1. With `pnpm run web` running, start `pnpm run watch` in another terminal. Edit the [Host default message](src/host/index.ts) and select **Refresh**. Change a `ui` string in the [English dictionary](locale/en.json) to see the panel remount. The development launcher adds a Host HMR overlay that watches only `lib/`.
 2. Stop the server and run `pnpm run web --patch docs/example.patch.yml`. **Read configuration** now returns the Chinese greeting in the [example overlay](docs/example.patch.yml). The overlay selects the row by `id` and replaces its entire `config`. Keep secrets out of this browser-visible message.
-3. To rename the plugin, change `name` in [package.json](package.json), [the shared module](src/shared/protocol.ts) and [the bundle patch](cordis.patch.yml). Pick a unique, stable row `id` and target it in the example overlay. Quote scoped package names in YAML, for example `'@team/dsh-demo'`. Update the description, icon, both dictionaries and detail documents. Run `check` and `smoke`. If you launched under the old name, remove that installation from the development profile's Plugins page.
+3. To rename the plugin, change `name` in [package.json](package.json), [the shared module](src/shared/protocol.ts) and [the bundle patch](cordis.patch.yml). Quote scoped package names in YAML, for example `'@team/dsh-demo'`. The row `id` identifies the target of a configuration override and can differ from the package name. Pick a unique, stable value and use the same `id` in the example overlay.
+4. Update the description, icon, both dictionaries and detail documents. Run `check` and `smoke`. If you launched under the old name, remove that installation from the development profile's Plugins page.
 
 ## Entry points
 
@@ -46,6 +47,17 @@ Open the full loopback URL printed by the CLI, including the login parameter. On
 | [src/client/components/StatusPanel.tsx](src/client/components/StatusPanel.tsx) | Handles progress, success, retry and cancellation on unmount |
 | [src/client/styles/statusPanel.css](src/client/styles/statusPanel.css) | Import with `import './styles/statusPanel.css'`. The build embeds CSS in `meta().stylesheets` in `lib/client.js`. The DSH renderer installs and removes the styles |
 | [tsdown.config.ts](tsdown.config.ts) | Emits Node ESM and a lazy browser factory for the DSH loader |
+
+When adding dependencies, list the **package names** the browser needs to load (such as `@deepseek-ai/dsh-client-locale`) in `dsh.client.inject` in `package.json`. The `inject` export in each entry point lists the **service names** it waits for before starting. Here the Host waits for `connection` and the Client waits for `slots` and `locale`.
+
+Connection removes the example GET route when the plugin stops. If you add timers or subscriptions, register their cleanup functions with `ctx.effect` to prevent duplicate work after a reload.
+
+## Trim the template
+
+- For a **Host-only plugin**, keep the bundle patch, Host and plugin display resources. Remove `dsh.client`, `exports["./client"]`, the `lib/client.js` entry in `files`, the Client source and its build configuration. Adjust the Host's `inject` for the target profile.
+- For a **Web UI plugin** with no server logic, keep the bundle patch and a loadable Host entry point. The Host can export just `name` and an empty `apply()`. Remove the `connection` dependency, the example route and the panel's request to that route.
+
+Update the tests, [build checks](scripts/check-build.mjs) and [smoke test](scripts/dsh.mjs) to match the remaining features. Then run `pnpm run check` and `pnpm run smoke`.
 
 ## Install into your own profile
 
@@ -60,3 +72,13 @@ dsh web --no-open
 A directory install links to your checkout. Moving the directory breaks that link. Alternatively, pass the absolute path of the tarball created by `pnpm pack` in place of `.`. To uninstall, run `dsh plugin --profile web remove dsh-plugin-skeleton`. Restart the affected server after replacing an installation or editing the manifest, exports or bundle patch.
 
 The template sets `private: true` by default. Before publishing, choose your own package name, version, license and compatibility range and inspect the packed files. Only the Web profile on the local DSH release above has been verified.
+
+## Troubleshooting
+
+| Symptom | What to check first |
+| --- | --- |
+| Plugin missing from the list | Run `dsh web --dump-config` with the target server's `DSH_HOME` and look for the row `id`. The development server uses `.tmp/dsh-web/` |
+| Host fails to start | Check that the row is enabled, `config` passes validation and the profile provides the services listed in `inject` |
+| Host running but panel missing | Check the browser console and the `./client` export. Both the browser factory `id` and the `plugins.bundle.config` slot `key` should match the package name |
+| Changes have no effect | Confirm that `pnpm run watch` updated `lib/`. Restart the server after changing the manifest or bundle patch |
+| Directory install works but tarball fails | Compare the `pnpm pack` file list with `exports`, then test the tarball with `pnpm run smoke` |
