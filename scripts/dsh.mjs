@@ -16,6 +16,7 @@ const sibling = resolve('../deepseek-harness/apps/cli/lib/bin.js')
 const cli = process.env.DSH_CLI || (existsSync(sibling) ? sibling : undefined)
 const command = cli ? process.execPath : 'dsh'
 const prefix = cli ? [cli] : []
+const web = [...prefix, 'web', '--patch', resolve('scripts/local-web.patch.yml')]
 const webArgs = ['--host', '127.0.0.1', '--port', '0', '--no-open']
 const home = mode === 'smoke' ? mkdtempSync(join(tmpdir(), 'dsh-smoke-')) : resolve('.tmp/dsh-web')
 const env = { ...process.env, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1' }
@@ -68,12 +69,14 @@ async function smoke() {
   const overlay = resolve('docs/example.patch.yml')
   const [{ config }] = parse(readFileSync(overlay, 'utf8'))
 
-  const server = spawn(command, [...prefix, 'web', '--patch', overlay, ...webArgs], {
-    env, stdio: ['ignore', 'pipe', 'inherit'], timeout: 45_000, killSignal: 'SIGKILL',
+  const server = spawn(command, [...web, '--patch', overlay, ...webArgs], {
+    env, stdio: ['ignore', 'pipe', 'inherit'],
   })
   const closed = once(server, 'close')
   try {
-    const output = createInterface({ input: server.stdout })
+    // Bound only the wait for readiness. The HTTP probe has its own deadline.
+    const signal = AbortSignal.timeout(600_000)
+    const output = createInterface({ input: server.stdout, signal })
     for await (const line of output) {
       const match = /^dsh web: (http:\/\/127\.0\.0\.1:\d+\/\?token=\S+)$/.exec(line)
       if (match) {
@@ -81,6 +84,7 @@ async function smoke() {
         return
       }
     }
+    if (signal.aborted) throw new Error('Timed out waiting for the DSH Web loopback URL')
     throw new Error('DSH Web exited before printing a loopback URL')
   } finally {
     server.kill()
@@ -103,7 +107,7 @@ if (mode === 'smoke') {
   const overlay = resolve('.tmp/dev-hmr.yml')
   const base = pathToFileURL(process.cwd()).href
   writeFileSync(overlay, stringify([{ id: 'hmr', config: { base, root: ['lib'] } }]))
-  const args = [...prefix, 'web', '--patch', overlay, ...process.argv.slice(3), ...webArgs]
+  const args = [...web, '--patch', overlay, ...process.argv.slice(3), ...webArgs]
   const server = spawn(command, args, { env, stdio: 'inherit' })
   const [code] = await once(server, 'close')
   process.exitCode = code ?? 1

@@ -6,7 +6,7 @@
 
 ## 快速开始
 
-本模板只支持 DSH `0.3.0-rc.2`。使用与该版本 CLI 一致的 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。在本项目根目录运行以下命令。
+本模板只支持 DSH `0.3.0-rc.3`。使用与该版本 CLI 一致的 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。在本项目根目录运行以下命令。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -17,6 +17,8 @@ pnpm run web
 打开终端输出的完整本机 URL，保留登录参数。首次启动时，在「预览版说明」中点击「继续」，如出现登录提示可关闭。开发实例只监听 `127.0.0.1`，端口由系统分配，配置和会话保留在本项目的 `.tmp/dsh-web/`。按 Ctrl+C 停止。启动脚本不会改动日常使用的 DSH profile，也不会停止其他 Web 实例。
 
 `check` 不需要 Harness 仓库。运行 `web` 和 `smoke` 需要可用的 DSH CLI。脚本依次选择环境变量 `DSH_CLI` 指定的 **JS 入口文件**、同级目录已构建的 `../deepseek-harness/apps/cli/lib/bin.js`、PATH 上的 `dsh`。如果指定了无效的 `DSH_CLI`，脚本会直接报错。
+
+`web` 和 `smoke` 通过[本地启动补丁](scripts/local-web.patch.yml)默认关闭「自动电脑操作」。这样，在 macOS 和 Windows 上从源码启动 DSH 时，就能跳过该功能所需的原生组件编译，缩短启动时间。将 `ui-cua` 的 `config.enabled` 改为 `true` 后重新运行即可开启。该补丁仅用于这两个脚本，不随插件安装。
 
 | 命令 | 用途 |
 | --- | --- |

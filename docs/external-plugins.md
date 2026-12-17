@@ -4,7 +4,7 @@
 
 | 本地样本 | 版本 | 研究范围 |
 | --- | --- | --- |
-| [deepseek-harness](../../deepseek-harness/apps/cli/package.json) | `dsh-v0.3.0-rc.2` · `3c8592f541` | CLI、profile、Cordis、Connection、浏览器模块与插槽 |
+| [deepseek-harness](../../deepseek-harness/apps/cli/package.json) | `dsh-v0.3.0-rc.3` · `181d6850ad` | CLI、profile、Cordis、Connection、浏览器模块与插槽 |
 | [dsh-context](../../dsh-context/package.json) | `0.95.3` · `3d7b9e47` | 已有独立包如何交付 Host、Client、配置和展示资源 |
 
 ## 1. 从安装目录到 Loader 条目
@@ -68,7 +68,7 @@
 
 ## 6. 依赖、版本和排错
 
-当前 [兼容性检查](../../deepseek-harness/packages/boot/app-boot/src/plugin-compatibility.ts) 优先使用 `engines.dsh`，未声明时再看 DSH 包的 peer 约束，计算时包含预发布版本。本模板将 `engines.dsh` 和所有直接依赖的 DSH 包精确锁定到 `0.3.0-rc.2`。开发依赖与该版本使用的 Cordis `4.2.0`、Schemastery `3.20.0` 和 React `19.3.1` 对齐。升级时先核对声明、服务签名、路由和插槽，再对目标 CLI 跑一次 `pnpm run smoke`。
+当前 [兼容性检查](../../deepseek-harness/packages/boot/app-boot/src/plugin-compatibility.ts) 优先使用 `engines.dsh`，未声明时再看 DSH 包的 peer 约束，计算时包含预发布版本。本模板将 `engines.dsh` 和所有直接依赖的 DSH 包精确锁定到 `0.3.0-rc.3`。开发依赖与该版本使用的 Cordis `4.2.1`、Schemastery `3.20.1` 和 React `19.3.1` 对齐。升级时先核对声明、服务签名、路由和插槽，再对目标 CLI 跑一次 `pnpm run smoke`。
 
 Cordis 和 Schemastery 同时列为 peer 与开发依赖。开发目录需要它们做编译和测试，分发的 Host 保持外部引用。DSH 创建 profile 时关闭自动安装 peer，通过[运行时解析器](../../deepseek-harness/packages/boot/app-boot/src/profile-resolution/resolver.ts) 提供安装中的包。这里用 pnpm 12 安装 tarball 时会提示这两个 peer 缺失，实际 Web 启动与请求均通过。遇到类似提示先核对运行时提供方和激活结果，避免安装第二套 Cordis。
 
@@ -79,6 +79,6 @@ Cordis 和 Schemastery 同时列为 peer 与开发依赖。开发目录需要它
 | 组件运行，面板缺失 | 检查浏览器控制台、`./client`、工厂 id、服务名及插槽 key。检查 [构建验证](../scripts/check-build.mjs) 能否成功执行工厂 |
 | 目录安装成功，发布包失败 | 对比 `pnpm pack` 的文件清单和 `exports`。运行 [smoke](../scripts/dsh.mjs) 验证真实 tarball |
 | 改完文件没有变化 | 先检查 watch 是否写入 `lib/`。默认 [base 补丁](../../deepseek-harness/packages/bundle/base/cordis.patch.yml) 的 Host HMR 根目录为空，开发脚本只在隔离实例中给 [Host HMR](../../deepseek-harness/packages/boot/hmr/src/index.ts) 增加监听。[Client HMR](../../deepseek-harness/packages/client/hmr/src/index.ts) 单独观察 Client 构建文件。修改清单或安装补丁后重启 |
-| `--dump-config-schema` 退出码为 1 | 在本地 `0.3.0-rc.2` 上，使用全新的 `DSH_HOME` 运行 `dsh web --dump-config-schema`，安装本插件前后均出现相同的 6 条 `unrecognized Loader tree carrier` 错误。排查时先对比未安装插件的默认 Web profile。见 [CLI 对完整性的判断](../../deepseek-harness/apps/cli/src/dump-config-schema.ts) |
+| `--dump-config-schema` 退出码为 1 | 在本地 `0.3.0-rc.3` 上，使用全新的 `DSH_HOME` 运行 `dsh web --dump-config-schema`，安装本插件前后均出现相同的 6 条 `unrecognized Loader tree carrier` 错误。排查时先对比未安装插件的默认 Web profile。见 [CLI 对完整性的判断](../../deepseek-harness/apps/cli/src/dump-config-schema.ts) |
 
 如果只做 Host 插件，可移除 `dsh.client`、`./client`、浏览器构建与对应测试，保留 bundle、Host 及展示资源，并按目标 profile 重新选择服务。如果只做 Web UI，仍需可加载的 Host 条目，可以导出空的 `apply`。在两种简化中都要同步修改验证脚本的预期。
