@@ -6,7 +6,7 @@ A standalone TypeScript plugin for DeepSeek Harness. In the Web app, open **Plug
 
 ## Quick start
 
-This template targets DSH `0.3.0-rc.3` only. Use Node.js `^24.22.3 || >=26.13.1` as required by the CLI, and pnpm `11.28.5`. Run these commands from this package directory.
+This template targets DSH `0.3.0-rc.4` only. Use Node.js `^24.22.3 || >=26.13.1` as required by the CLI, and pnpm `11.28.5`. Run these commands from this package directory.
 
 ```sh
 pnpm install --frozen-lockfile
