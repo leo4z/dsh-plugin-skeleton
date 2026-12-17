@@ -2,11 +2,13 @@
 
 [中文](README.md) · English
 
-A standalone TypeScript plugin for DeepSeek Harness. In the Web app, open **Plugins → Installed plugins → Plugin starter** and select **Read configuration**. The result **Connected · Hello from DSH!** confirms that the panel reached the plugin Host through DSH. No API key, model request or session content is involved.
+`dsh-plugin-skeleton` is a TypeScript starter template for external DeepSeek Harness (DSH) plugins. You can adapt the example plugin to your needs and use the included scripts to build, debug, and test it.
+
+The example shows how to register a Host endpoint and call it from a Web panel to read and display the plugin’s configuration.
 
 ## Quick start
 
-This template targets DSH `0.3.0-rc.4` only. Use Node.js `^24.22.3 || >=26.13.1` as required by the CLI, and pnpm `11.28.5`. Run these commands from this package directory.
+This template targets DSH `0.3.0-rc.4`. Install Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`, then run the following commands from the project root.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -15,6 +17,8 @@ pnpm run web
 ```
 
 Open the full loopback URL printed by the CLI, including the login parameter. On first launch, continue past the preview notice. You can dismiss the sign-in prompt if it appears. The development server binds to a free port on `127.0.0.1` and keeps its own settings and sessions in `.tmp/dsh-web/`. Ctrl+C stops it. The script leaves your regular DSH profile and other servers alone.
+
+In the Web app, open **Plugins → Installed plugins → Plugin starter** and select **Read configuration**. The result **Connected · Hello from DSH!** confirms that the panel reached the plugin Host through DSH. No API key, model request or session content is involved.
 
 `check` runs independently of a Harness checkout. For `web` and `smoke`, set `DSH_CLI` to the CLI's **JavaScript entry file**, use the built sibling checkout at `../deepseek-harness/apps/cli/lib/bin.js`, or put `dsh` on PATH. The scripts try those locations in that order. An explicit invalid path fails immediately.
 
