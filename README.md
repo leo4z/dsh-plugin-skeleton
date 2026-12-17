@@ -8,7 +8,13 @@
 
 ## 快速开始
 
-本模板适配 DSH `0.3.0-rc.4`。请先安装 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`，然后在项目根目录运行以下命令。
+本模板适配 DSH `0.3.0-rc.4`。请先安装 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。
+
+**运行 `web` 和 `smoke` 需要 DSH CLI。** 如果从源码构建，请将 `deepseek-harness` 仓库放在与本项目同级的目录下。为确保版本与插件匹配，请在该仓库根目录先切换到 Git 标签 `dsh-v0.3.0-rc.4`，再依次运行 `pnpm install` 和 `pnpm run build`。构建完成后，启动脚本会自动找到 `../deepseek-harness/apps/cli/lib/bin.js`。
+
+如果已有可用的 DSH CLI，可以跳过源码构建。脚本优先使用环境变量 `DSH_CLI` 指定的 **JavaScript 入口文件**，其次查找上述同级目录，最后尝试运行 `PATH` 中的 `dsh`。如果 `DSH_CLI` 指向无效路径，脚本会直接报错。
+
+在**本项目根目录**运行以下命令。如果只想安装依赖并检查插件，运行前两条即可，无需 DSH CLI。
 
 ```sh
 pnpm install --frozen-lockfile
@@ -19,8 +25,6 @@ pnpm run web
 打开终端输出的完整本机 URL，保留登录参数。首次启动时，在「预览版说明」中点击「继续」，如出现登录提示可关闭。开发实例只监听 `127.0.0.1`，端口由系统分配，配置和会话保留在本项目的 `.tmp/dsh-web/`。按 Ctrl+C 停止。启动脚本不会改动日常使用的 DSH profile，也不会停止其他 Web 实例。
 
 在 Web 界面中打开 **插件 → 已安装插件 → 插件示例**，点击 **读取配置**。看到「已连接 · Hello from DSH!」就说明 Web 面板已成功调用 Host 接口。此示例不读取会话，不调用模型，也无需 API Key。
-
-`check` 不需要 Harness 仓库。运行 `web` 和 `smoke` 需要可用的 DSH CLI。脚本依次选择环境变量 `DSH_CLI` 指定的 **JS 入口文件**、同级目录已构建的 `../deepseek-harness/apps/cli/lib/bin.js`、PATH 上的 `dsh`。如果指定了无效的 `DSH_CLI`，脚本会直接报错。
 
 `web` 和 `smoke` 通过[本地启动补丁](scripts/local-web.patch.yml)默认关闭「自动电脑操作」。这样，在 macOS 和 Windows 上从源码启动 DSH 时，就能跳过该功能所需的原生组件编译，缩短启动时间。将 `ui-cua` 的 `config.enabled` 改为 `true` 后重新运行即可开启。该补丁仅用于这两个脚本，不随插件安装。
 
