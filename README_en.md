@@ -8,9 +8,9 @@ The example shows how to register a Host endpoint and call it from a Web panel t
 
 ## Quick start
 
-This template targets DSH `0.3.0-rc.4`. Install Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`.
+This template targets DSH `0.3.0-rc.5`. Install Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`.
 
-**Both `web` and `smoke` require the DSH CLI.** To build it from source, clone `deepseek-harness` alongside this project. In the `deepseek-harness` repository, check out the `dsh-v0.3.0-rc.4` tag to match the version required by the plugin. Then run `pnpm install` followed by `pnpm run build` from the repository root. The scripts will automatically find the built CLI at `../deepseek-harness/apps/cli/lib/bin.js`.
+**Both `web` and `smoke` require the DSH CLI.** To build it from source, clone `deepseek-harness` alongside this project. In the `deepseek-harness` repository, check out the `dsh-v0.3.0-rc.5` tag to match the version required by the plugin. Then run `pnpm install` followed by `pnpm run build` from the repository root. The scripts will automatically find the built CLI at `../deepseek-harness/apps/cli/lib/bin.js`.
 
 If you already have the DSH CLI, you can skip the source build. The scripts first look for the **JavaScript entry file** specified by `DSH_CLI`, then the sibling build above, and finally `dsh` on `PATH`. An invalid `DSH_CLI` path causes an immediate error.
 

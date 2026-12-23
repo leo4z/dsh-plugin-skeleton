@@ -8,9 +8,9 @@
 
 ## 快速开始
 
-本模板适配 DSH `0.3.0-rc.4`。请先安装 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。
+本模板适配 DSH `0.3.0-rc.5`。请先安装 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。
 
-**运行 `web` 和 `smoke` 需要 DSH CLI。** 如果从源码构建，请将 `deepseek-harness` 仓库放在与本项目同级的目录下。为确保版本与插件匹配，请在该仓库根目录先切换到 Git 标签 `dsh-v0.3.0-rc.4`，再依次运行 `pnpm install` 和 `pnpm run build`。构建完成后，启动脚本会自动找到 `../deepseek-harness/apps/cli/lib/bin.js`。
+**运行 `web` 和 `smoke` 需要 DSH CLI。** 如果从源码构建，请将 `deepseek-harness` 仓库放在与本项目同级的目录下。为确保版本与插件匹配，请在该仓库根目录先切换到 Git 标签 `dsh-v0.3.0-rc.5`，再依次运行 `pnpm install` 和 `pnpm run build`。构建完成后，启动脚本会自动找到 `../deepseek-harness/apps/cli/lib/bin.js`。
 
 如果已有可用的 DSH CLI，可以跳过源码构建。脚本优先使用环境变量 `DSH_CLI` 指定的 **JavaScript 入口文件**，其次查找上述同级目录，最后尝试运行 `PATH` 中的 `dsh`。如果 `DSH_CLI` 指向无效路径，脚本会直接报错。
 
