@@ -8,9 +8,9 @@ The example shows how to register a Host endpoint and call it from a Web panel t
 
 ## Quick start
 
-This template targets DSH `0.3.0-rc.5`. Install Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`.
+This template targets DSH `0.4.0-alpha.1`. Install Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`.
 
-**Both `web` and `smoke` require the DSH CLI.** To build it from source, clone `deepseek-harness` alongside this project. In the `deepseek-harness` repository, check out the `dsh-v0.3.0-rc.5` tag to match the version required by the plugin. Then run `pnpm install` followed by `pnpm run build` from the repository root. The scripts will automatically find the built CLI at `../deepseek-harness/apps/cli/lib/bin.js`.
+**Both `web` and `smoke` require the DSH CLI.** To build it from source, clone `deepseek-harness` alongside this project. In the `deepseek-harness` repository, check out the `dsh-v0.4.0-alpha.1` tag to match the version required by the plugin. Then run `pnpm install` followed by `pnpm run build` from the repository root. The scripts will automatically find the built CLI at `../deepseek-harness/apps/cli/lib/bin.js`.
 
 If you already have the DSH CLI, you can skip the source build. The scripts first look for the **JavaScript entry file** specified by `DSH_CLI`, then the sibling build above, and finally `dsh` on `PATH`. An invalid `DSH_CLI` path causes an immediate error.
 
@@ -24,7 +24,7 @@ pnpm run web
 
 Open the full loopback URL printed by the CLI, including the login parameter. On first launch, continue past the preview notice. You can dismiss the sign-in prompt if it appears. The development server binds to a free port on `127.0.0.1` and keeps its own settings and sessions in `.tmp/dsh-web/`. Ctrl+C stops it. The script leaves your regular DSH profile and other servers alone.
 
-In the Web app, open **Plugins → Installed plugins → Plugin starter** and select **Read configuration**. The result **Connected · Hello from DSH!** confirms that the panel reached the plugin Host through DSH. No API key, model request or session content is involved.
+In the Web app, open **Plugins → My plugins → Installed → Plugin starter → Settings** and select **Read configuration**. The result **Connected · Hello from DSH!** confirms that the panel reached the plugin Host through DSH. No API key, model request or session content is involved.
 
 `web` and `smoke` disable Computer Use by default through a [local startup patch](scripts/local-web.patch.yml). On macOS and Windows, this speeds up DSH startup from source by skipping compilation of the native components for Computer Use. To enable it, set `config.enabled` on `ui-cua` to `true` and rerun the command. The patch applies only to these scripts and is excluded from the plugin package.
 

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Plugin starter",
-    "description": "Enable the plugin and select Read configuration on this page to see the Host message. No API key is needed.",
+    "description": "Enable the plugin and select Read configuration under Settings to see the Host message. No API key is needed.",
     "detail": "docs/DETAIL.en.md"
   },
   "ui": {

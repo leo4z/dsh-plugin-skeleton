@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "插件示例",
-    "description": "启用插件后，在详情页点击「读取配置」，查看 Host 返回的消息。无需 API Key。",
+    "description": "启用插件后，在详情页的「设置」中点击「读取配置」，查看 Host 返回的消息。无需 API Key。",
     "detail": "docs/DETAIL.zh.md"
   },
   "ui": {
