@@ -1,4 +1,0 @@
-# Set to true to include Computer Use in the isolated development and smoke profiles.
-- id: ui-cua
-  config:
-    enabled: false

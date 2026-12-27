@@ -16,7 +16,7 @@ const sibling = resolve('../deepseek-harness/apps/cli/lib/bin.js')
 const cli = process.env.DSH_CLI || (existsSync(sibling) ? sibling : undefined)
 const command = cli ? process.execPath : 'dsh'
 const prefix = cli ? [cli] : []
-const web = [...prefix, 'web', '--patch', resolve('scripts/local-web.patch.yml')]
+const web = [...prefix, 'web']
 const webArgs = ['--host', '127.0.0.1', '--port', '0', '--no-open']
 const home = mode === 'smoke' ? mkdtempSync(join(tmpdir(), 'dsh-smoke-')) : resolve('.tmp/dsh-web')
 const env = { ...process.env, DSH_HOME: home, DSH_TELEMETRY_DISABLED: '1' }
